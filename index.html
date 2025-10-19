@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Client Hub</title>
+    <!-- Google Fonts: Inter for a modern, clean sans-serif look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="app-logo"><i class="fas fa-briefcase"></i> Freelancer Hub</h1>
+            <p class="tagline">Streamline your client, task, and billing management.</p>
+        </header>
+
+        <!-- Login/Register Section -->
+        <section id="auth-section" class="card auth-card">
+            <h2><i class="fas fa-user-circle"></i> Access Account</h2>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+            <p id="auth-message" class="error-message"></p>
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button id="register-btn" class="btn btn-secondary"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Section (Hidden until logged in) -->
+        <section id="dashboard-section" class="hidden dashboard">
+            <div class="dashboard-header">
+                <p>Welcome, <span id="user-email"></span>!</p>
+                <button id="logout-btn" class="btn btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="clients"><i class="fas fa-users"></i> Clients</button>
+                <button class="tab-btn" data-tab="tasks"><i class="fas fa-clipboard-list"></i> Tasks</button>
+                <button class="tab-btn" data-tab="billing"><i class="fas fa-file-invoice-dollar"></i> Billing</button>
+                <button class="tab-btn" data-tab="reporting"><i class="fas fa-chart-line"></i> Reporting</button>
+            </nav>
+
+            <!-- Tab Content: Client Management -->
+            <div id="clients-tab" class="tab-content active">
+                <div class="card client-manager">
+                    <h3><i class="fas fa-user-friends"></i> Your Clients</h3>
+                    <div class="form-grid">
+                        <input type="text" id="new-client-name" placeholder="New Client Name">
+                        <button id="add-client-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Client</button>
+                    </div>
+                    <ul id="client-list" class="item-list">
+                        <!-- Clients will be loaded here -->
+                    </ul>
+                </div>
+
+                <!-- Project Notes for Selected Client -->
+                <div class="card notes-manager hidden">
+                    <h3><i class="fas fa-clipboard"></i> Notes for <span id="current-client-name"></span></h3>
+                    <div class="form-grid">
+                        <textarea id="note-input" placeholder="Add a new note..."></textarea>
+                        <button id="add-note-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Note</button>
+                    </div>
+                    <ul id="notes-list" class="item-list">
+                        <!-- Notes will be loaded here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Content: Task Management -->
+            <div id="tasks-tab" class="tab-content hidden">
+                <div class="card task-manager">
+                    <h3><i class="fas fa-tasks"></i> Task Management</h3>
+                    <div class="form-grid-three-col">
+                        <select id="task-client-select">
+                            <option value="">Select Client (Optional)</option>
+                        </select>
+                        <input type="text" id="new-task-description" placeholder="New Task Description">
+                        <input type="date" id="new-task-due-date">
+                        <button id="add-task-btn" class="btn btn-primary full-width-grid-item"><i class="fas fa-plus"></i> Add Task</button>
+                    </div>
+                    <h4><i class="fas fa-hourglass-half"></i> Pending Tasks</h4>
+                    <ul id="pending-tasks-list" class="item-list">
+                        <!-- Pending tasks loaded here -->
+                    </ul>
+                    <h4><i class="fas fa-check-circle"></i> Completed Tasks</h4>
+                    <ul id="completed-tasks-list" class="item-list">
+                        <!-- Completed tasks loaded here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Content: Billing & Invoicing -->
+            <div id="billing-tab" class="tab-content hidden">
+                <div class="card invoice-manager">
+                    <h3><i class="fas fa-receipt"></i> Billing & Invoicing</h3>
+                    <div class="form-grid-two-col">
+                        <select id="invoice-client-select">
+                            <option value="">Select Client</option>
+                        </select>
+                        <input type="text" id="new-invoice-description" placeholder="Invoice Description (e.g., 'Web Design Project')">
+                        <input type="number" id="new-invoice-amount" placeholder="Amount" step="0.01">
+                        <input type="date" id="new-invoice-due-date">
+                        <button id="add-invoice-btn" class="btn btn-primary full-width-grid-item"><i class="fas fa-plus"></i> Create Invoice</button>
+                    </div>
+
+                    <h4><i class="fas fa-file-alt"></i> Pending Invoices</h4>
+                    <ul id="pending-invoices-list" class="item-list">
+                        <!-- Pending invoices loaded here -->
+                    </ul>
+
+                    <h4><i class="fas fa-money-check-alt"></i> Paid Invoices</h4>
+                    <ul id="paid-invoices-list" class="item-list">
+                        <!-- Paid invoices loaded here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Content: Reporting & Analytics -->
+            <div id="reporting-tab" class="tab-content hidden">
+                <div class="card reporting-analytics">
+                    <h3><i class="fas fa-chart-bar"></i> Reporting & Analytics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h4><i class="fas fa-users"></i> Total Clients</h4>
+                            <p id="stat-total-clients"></p>
+                        </div>
+                        <div class="stat-item">
+                            <h4><i class="fas fa-tasks"></i> Total Tasks</h4>
+                            <p id="stat-total-tasks"></p>
+                        </div>
+                        <div class="stat-item">
+                            <h4><i class="fas fa-check-double"></i> Tasks Completed</h4>
+                            <p id="stat-completed-tasks"></p>
+                        </div>
+                        <div class="stat-item">
+                            <h4><i class="fas fa-dollar-sign"></i> Total Billed</h4>
+                            <p id="stat-total-billed"></p>
+                        </div>
+                        <div class="stat-item">
+                            <h4><i class="fas fa-money-bill-wave"></i> Total Received</h4>
+                            <p id="stat-total-received"></p>
+                        </div>
+                        <div class="stat-item">
+                            <h4><i class="fas fa-hand-holding-usd"></i> Outstanding Amount</h4>
+                            <p id="stat-outstanding-amount"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Firebase SDK v8 Scripts - IMPORTANT: Load these before your custom scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <!-- Your Project Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
